@@ -1,0 +1,339 @@
+/* ========== WALKTHROUGH / ONBOARDING MODAL ========== */
+/* Self-contained styles - uses unique class names to avoid conflicts */
+
+.walkthrough-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    animation: walkthroughFadeIn 0.3s ease;
+}
+
+.walkthrough-modal.show {
+    display: flex;
+}
+
+.walkthrough-container {
+    background: var(--card-bg);
+    border-radius: 32px;
+    width: 90%;
+    max-width: 340px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: walkthroughSlideUp 0.4s ease;
+}
+
+/* Slides Container */
+.walkthrough-slides {
+    position: relative;
+    min-height: 480px;
+}
+
+.walkthrough-slide {
+    display: none;
+    padding: 32px 24px;
+    text-align: center;
+    animation: walkthroughFadeIn 0.3s ease;
+}
+
+.walkthrough-slide.active {
+    display: block;
+}
+
+/* Icon */
+.walkthrough-icon {
+    font-size: 64px;
+    margin-bottom: 24px;
+    display: inline-block;
+}
+
+/* Title */
+.walkthrough-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+
+/* Description */
+.walkthrough-description {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+/* Highlight section for buttons/features */
+.walkthrough-highlight {
+    background: var(--menu-hover);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 20px 0;
+    text-align: left;
+    border-left: 4px solid var(--income-color);
+}
+
+.walkthrough-highlight-text {
+    font-size: 13px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.walkthrough-highlight-badge {
+    display: inline-block;
+    background: var(--income-color);
+    color: white;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 8px;
+}
+
+/* Bullet list for insights */
+.walkthrough-list {
+    text-align: left;
+    margin: 20px 0;
+    padding-left: 8px;
+}
+
+.walkthrough-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.walkthrough-list-icon {
+    font-size: 20px;
+    min-width: 28px;
+}
+
+.walkthrough-list-text {
+    flex: 1;
+    line-height: 1.4;
+}
+
+.walkthrough-list-text strong {
+    color: var(--income-color);
+}
+
+/* Menu flow visual */
+.walkthrough-flow {
+    background: var(--menu-hover);
+    border-radius: 20px;
+    padding: 16px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.walkthrough-flow-step {
+    background: var(--card-bg);
+    padding: 8px 16px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.walkthrough-flow-arrow {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+/* Navigation Dots */
+.walkthrough-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.walkthrough-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-color);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.walkthrough-dot.active {
+    width: 24px;
+    border-radius: 4px;
+    background: var(--income-color);
+}
+
+/* Buttons */
+.walkthrough-buttons {
+    display: flex;
+    gap: 12px;
+    padding: 0 24px 24px 24px;
+}
+
+.walkthrough-btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 28px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.walkthrough-btn:active {
+    transform: scale(0.97);
+}
+
+.walkthrough-btn-primary {
+    background: var(--income-color);
+    color: white;
+}
+
+.walkthrough-btn-secondary {
+    background: var(--border-color);
+    color: var(--text-primary);
+}
+
+.walkthrough-btn-skip {
+    background: transparent;
+    color: var(--text-secondary);
+    flex: none;
+    padding: 8px 16px;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.walkthrough-btn-skip:active {
+    transform: scale(0.97);
+}
+
+/* Back button (left side) */
+.walkthrough-btn-back {
+    background: transparent;
+    color: var(--text-secondary);
+    flex: none;
+    width: auto;
+    padding: 8px 16px;
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Progress Bar */
+.walkthrough-progress {
+    height: 3px;
+    background: var(--border-color);
+    width: 100%;
+}
+
+.walkthrough-progress-fill {
+    height: 100%;
+    background: var(--income-color);
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+/* Highlight animation for buttons */
+@keyframes walkthroughPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 12px rgba(16, 185, 129, 0);
+    }
+}
+
+.walkthrough-pulse {
+    animation: walkthroughPulse 1.5s infinite;
+}
+
+/* Animations */
+@keyframes walkthroughFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes walkthroughSlideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 480px) {
+    .walkthrough-container {
+        width: 92%;
+        max-width: 320px;
+    }
+    
+    .walkthrough-slide {
+        padding: 24px 20px;
+    }
+    
+    .walkthrough-title {
+        font-size: 22px;
+    }
+    
+    .walkthrough-description {
+        font-size: 14px;
+    }
+    
+    .walkthrough-icon {
+        font-size: 56px;
+    }
+    
+    .walkthrough-list-item {
+        font-size: 13px;
+    }
+    
+    .walkthrough-flow-step {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Dark mode compatibility */
+body.dark-mode .walkthrough-modal {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+body.dark-mode .walkthrough-highlight {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .walkthrough-flow-step {
+    background: var(--card-bg);
+}

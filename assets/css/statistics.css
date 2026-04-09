@@ -1,0 +1,667 @@
+/* ========== ENHANCED STATISTICS STYLES ========== */
+
+/* Date Range Picker */
+.date-range-picker {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.modal-close:hover {
+    background: var(--menu-hover);
+    color: var(--text-primary);
+}
+
+.date-inputs {
+    display: flex;
+    gap: 12px;
+}
+
+.date-input-group {
+    flex: 1;
+}
+
+.date-input-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.date-input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+/* Budget Section */
+.budget-section {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.budget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.budget-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.add-budget-btn {
+    padding: 6px 14px;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.budget-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.budget-item {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--menu-hover);
+    position: relative;
+}
+
+.budget-category-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+    padding-right: 30px;
+}
+
+.budget-category-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.budget-amount {
+    color: var(--text-secondary);
+}
+
+.budget-progress-bar {
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.budget-progress-fill {
+    height: 100%;
+    background: #10b981;
+    border-radius: 4px;
+    transition: width 0.3s;
+}
+
+.budget-progress-fill.warning {
+    background: #f59e0b;
+}
+
+.budget-progress-fill.danger {
+    background: #ef4444;
+}
+
+.budget-spent {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.budget-delete-btn {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #ef4444;
+    padding: 4px;
+    opacity: 0.6;
+}
+
+.budget-delete-btn:hover {
+    opacity: 1;
+}
+
+/* Insights Section */
+.insights-section {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.insights-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.insight-card {
+    background: var(--menu-hover);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.insight-icon {
+    font-size: 20px;
+}
+
+.insight-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.insight-value {
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* Chart Selector */
+.chart-selector {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.chart-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.chart-btn {
+    flex: 1;
+    padding: 10px;
+    background: var(--menu-hover);
+    border: none;
+    border-radius: 12px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.chart-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+.chart-container {
+    margin-top: 12px;
+    min-height: 300px;
+    position: relative;
+}
+
+canvas {
+    max-height: 280px;
+    width: 100%;
+}
+
+/* Transaction History */
+.transaction-history {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.history-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.transaction-list {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.transaction-info {
+    flex: 1;
+    cursor: pointer;
+}
+
+.transaction-category {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.transaction-date {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.transaction-amount {
+    font-weight: 600;
+    font-size: 15px;
+    margin-right: 12px;
+}
+
+.transaction-income {
+    color: #10b981;
+}
+
+.transaction-expense {
+    color: #ef4444;
+}
+
+.delete-transaction-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    opacity: 0.5;
+}
+
+.delete-transaction-btn:hover {
+    opacity: 1;
+    color: #ef4444;
+    background: var(--menu-hover);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-secondary);
+}
+
+/* ========== INSIGHTS MODALS ========== */
+.insight-modal-content {
+    max-width: 450px;
+}
+
+.spending-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.spending-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.spending-category {
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.spending-amount {
+    font-weight: 600;
+    color: #ef4444;
+}
+
+.spending-percent {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-left: 8px;
+}
+
+.transaction-list-scroll {
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+.transaction-detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.transaction-detail-info {
+    flex: 1;
+}
+
+.transaction-detail-category {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.transaction-detail-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.transaction-detail-amount {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.transaction-detail-amount.expense {
+    color: #ef4444;
+}
+
+.transaction-detail-amount.income {
+    color: #10b981;
+}
+
+/* ========== BUDGET CARDS (for insights section) ========== */
+.budget-insight-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+    border-left: 3px solid #10b981;
+    margin: 8px 20px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+    border: 1px solid var(--border-color);
+    border-left-width: 4px;
+    border-left-color: #10b981;
+}
+
+.budget-insight-card:active {
+    transform: scale(0.98);
+}
+
+.budget-badge {
+    background: #10b981;
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 8px;
+}
+
+/* Budget Progress Bar in Modal */
+.budget-progress-detail {
+    margin: 20px 0;
+    padding: 16px;
+    background: var(--menu-hover);
+    border-radius: 16px;
+}
+
+.budget-progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.budget-progress-track {
+    height: 12px;
+    background: var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.budget-progress-fill-large {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.3s;
+}
+
+.budget-progress-fill-large.success {
+    background: #10b981;
+}
+
+.budget-progress-fill-large.warning {
+    background: #f59e0b;
+}
+
+.budget-progress-fill-large.danger {
+    background: #ef4444;
+}
+
+/* Chart Container for Better Label Visibility */
+.stats-chart-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+}
+
+/* ========== FIX: STATISTICS MODAL SCROLLING ========== */
+#statisticsModal {
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#statisticsModal .modal-content {
+    max-height: 85vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto 20px auto;
+    border-radius: 24px;
+}
+
+#statisticsModal .chart-container {
+    flex-shrink: 0;
+    min-height: 300px;
+}
+
+#statisticsModal #statsTransactionHistory {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+/* ========== STATISTICS MODAL SECTION STYLES - DARKER BACKGROUNDS ========== */
+/* Chart section with background */
+.chart-section {
+    background: var(--menu-hover);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+/* Chart title */
+.chart-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    font-size: 16px;
+    text-align: center;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--income-color);
+    display: inline-block;
+    width: auto;
+}
+
+/* Summary cards section */
+.summary-section {
+    background: var(--menu-hover);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.summary-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+/* Insights section */
+.insights-section-stats {
+    background: var(--menu-hover);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.insights-title-stats {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+/* Transaction history section */
+.history-section {
+    background: var(--menu-hover);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.history-title-stats {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .budget-category-header {
+        font-size: 13px;
+    }
+    
+    .transaction-item {
+        padding: 10px;
+    }
+    
+    .chart-btn {
+        font-size: 12px;
+        padding: 8px;
+    }
+    
+    .date-inputs {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .reset-checkbox {
+        padding: 6px 10px;
+    }
+    
+    .message-toast {
+        white-space: normal;
+        max-width: 85%;
+        font-size: 13px;
+        padding: 10px 20px;
+        text-align: center;
+        line-height: 1.4;
+    }
+    
+    .chart-container {
+        min-height: 280px;
+    }
+    
+    canvas {
+        max-height: 260px;
+    }
+    
+    /* Statistics modal responsive fix */
+    #statisticsModal .modal-content {
+        max-height: 85vh;
+        width: 95%;
+        padding: 16px;
+        margin: 20px auto;
+    }
+    
+    #statisticsModal {
+        padding: 10px;
+    }
+    
+    .chart-title {
+        font-size: 14px;
+    }
+    
+    .summary-title,
+    .insights-title-stats,
+    .history-title-stats {
+        font-size: 14px;
+    }
+}

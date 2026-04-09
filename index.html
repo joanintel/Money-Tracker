@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>💰 Money Tracker</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/statistics.css">
+    <link rel="stylesheet" href="assets/css/walkthrough.css">
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-title" content="Money Tracker">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192x192.png">
+</head>
+<body>
+
+<div class="phone">
+    <!-- Status Bar - White strip at very top -->
+    <div class="status-bar"></div>
+
+    <!-- Top Bar with User, Date, and Menu Button -->
+    <div class="top-bar">
+        <div class="employee-name">👤 <span id="userNameSpan">Loading...</span></div>
+        <div id="dateTime"></div>
+        <button class="menu-btn" id="menuBtn">⋮</button>
+    </div>
+
+    <!-- Header with Balance Cards -->
+    <div class="header">
+        <div class="balance-container">
+            <div class="card">
+                <h4>Current Balance</h4>
+                <div class="amount" id="totalIncome">$0</div>
+            </div>
+            <div class="card light">
+                <h4>Money Spent</h4>
+                <div class="amount negative" id="totalExpenses">$0</div>
+            </div>
+            <div class="card light">
+                <h4>Remaining</h4>
+                <div class="amount" id="remainingAmount">$0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scrollable Content Area -->
+    <div class="scroll-content">
+        <!-- Insights Section -->
+        <div class="section">✨ Insights</div>
+
+        <div class="insight" id="insight1">
+            <div class="icon">🏆</div>
+            <div class="insight-text" id="insight1Text">Top categories: Loading...</div>
+            <div class="arrow">›</div>
+        </div>
+
+        <div class="insight" id="insight3">
+            <div class="icon">📅</div>
+            <div class="insight-text" id="insight3Text">Today: Loading...</div>
+            <div class="arrow">›</div>
+        </div>
+
+        <div class="insight" id="insight2">
+            <div class="icon">📊</div>
+            <div class="insight-text" id="insight2Text">Spending vs Income: Loading...</div>
+            <div class="arrow">›</div>
+        </div>
+
+        <div class="insight" id="insight4">
+            <div class="icon">🎯</div>
+            <div class="insight-text" id="insight4Text">Budget: No budgets set</div>
+            <div class="arrow">›</div>
+        </div>
+
+        <!-- Recent Activity Section -->
+        <div class="section">📋 Recent Activity</div>
+
+        <div class="activity" id="recentActivity">
+            <div class="activity-item">
+                <div class="activity-icon">📝</div>
+                <div class="activity-name">
+                    No transactions yet<br>
+                    <span class="activity-date">Add your first transaction</span>
+                </div>
+                <div class="activity-amount"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons (Always visible at bottom) -->
+    <div class="button-row">
+        <button class="btn add-money-btn" id="addIncomeBtn">
+            ➕ Add Money
+        </button>
+        <button class="btn add-expense-btn" id="addExpenseBtn">
+            ➖ Spend Money
+        </button>
+    </div>
+
+    <!-- Dropdown Menu -->
+    <div class="dropdown-menu" id="dropdownMenu"></div>
+</div>
+
+<!-- Name Modal (shown on first visit) -->
+<div id="nameModal" class="modal">
+    <div class="modal-content">
+        <h2>Welcome! 👋</h2>
+        <p>Please enter your name to get started:</p>
+        <input type="text" id="userNameInput" placeholder="Your name" autocomplete="off">
+        <div class="modal-buttons">
+            <button class="confirm" id="saveNameBtn">Start Tracking</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add Transaction Modal -->
+<div id="transactionModal" class="modal">
+    <div class="modal-content">
+        <h2 id="transactionModalTitle">Add Money</h2>
+        <input type="number" id="transactionAmount" placeholder="Amount" step="0.01" inputmode="decimal">
+        
+        <div class="category-group">
+            <label>Category</label>
+            <select id="transactionCategory"></select>
+            <button id="addNewCategoryBtn" class="small-btn">+ New Category</button>
+        </div>
+        
+        <input type="text" id="transactionDescription" placeholder="Description (optional)">
+        
+        <div class="modal-buttons">
+            <button class="confirm" id="confirmTransactionBtn">Add</button>
+            <button class="cancel" id="closeTransactionBtn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Category Modal -->
+<div id="customCategoryModal" class="modal">
+    <div class="modal-content">
+        <h2>Create New Category</h2>
+        <input type="text" id="newCategoryName" placeholder="Category name">
+        <div class="modal-buttons">
+            <button class="confirm" id="createCategoryBtn">Create</button>
+            <button class="cancel" id="closeCategoryModalBtn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Reset Data Modal -->
+<div id="resetModal" class="modal">
+    <div class="modal-content">
+        <h2>🗑️ Reset Data</h2>
+        <p>What would you like to delete?</p>
+        <div class="reset-options">
+            <label class="reset-checkbox">
+                <input type="checkbox" id="resetBalance" value="balance"> Clear balance/income (set to $0)
+            </label>
+            <label class="reset-checkbox">
+                <input type="checkbox" id="resetTransactions" value="transactions"> Clear all transactions
+            </label>
+            <label class="reset-checkbox">
+                <input type="checkbox" id="resetCategories" value="categories"> Clear custom categories
+            </label>
+            <label class="reset-checkbox">
+                <input type="checkbox" id="resetBudgets" value="budgets"> Clear budgets
+            </label>
+        </div>
+        <div class="modal-buttons">
+            <button class="confirm" id="confirmResetBtn">Reset Selected</button>
+            <button class="cancel" id="closeResetBtn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Set Budget Modal -->
+<div id="setBudgetModal" class="modal">
+    <div class="modal-content">
+        <h2>🎯 Set Budget</h2>
+        <p>Set a spending limit for a category:</p>
+        <select id="budgetCategorySelect"></select>
+        <input type="number" id="budgetAmountInput" placeholder="Budget amount" step="0.01">
+        <div class="modal-buttons">
+            <button class="confirm" id="confirmSetBudgetBtn">Save Budget</button>
+            <button class="cancel" id="closeSetBudgetBtn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Modal -->
+<div id="statisticsModal" class="modal">
+    <div class="modal-content" id="statisticsContent"></div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<!-- Security first -->
+<script src="assets/js/security.js"></script>
+<script src="assets/js/migration.js"></script>
+
+<!-- Main app -->
+<script src="assets/js/script.js"></script>
+
+<!-- Walkthrough -->
+<script src="assets/js/walkthrough.js"></script>
+
+</body>
+</html>
